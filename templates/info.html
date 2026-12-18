@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | Explore Gilgit-Baltistan{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero">
+    <div class="container page-hero-content"><p class="eyebrow light-eyebrow"><span></span> {{ page.eyebrow }}</p><h1>{{ page.title }}</h1><p>{{ page.intro }}</p></div>
+</section>
+<section class="section-space">
+    <div class="container content-layout">
+        <div class="content-side"><p class="eyebrow">DISCOVER THE DETAILS</p><h2>Rooted in place.<br><em>Shared with pride.</em></h2><p>Explore a few highlights below. Local traditions are diverse, and details can differ between communities and valleys.</p></div>
+        <div class="content-list">
+            {% for heading, description in page.sections %}
+            <article class="content-item"><span class="content-number">0{{ loop.index }}</span><div><h3>{{ heading }}</h3><p>{{ description }}</p></div></article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<section class="small-cta"><div class="container small-cta-inner"><div><p class="eyebrow light-eyebrow">KEEP EXPLORING</p><h2>There is always more to discover.</h2></div><a class="button button-light" href="{{ url_for('places') }}">Explore destinations ↗</a></div></section>
+{% endblock %}

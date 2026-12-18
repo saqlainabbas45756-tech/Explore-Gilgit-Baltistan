@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Places to Visit | Explore Gilgit-Baltistan{% endblock %}
+{% block content %}
+<section class="page-hero places-hero"><div class="container page-hero-content"><p class="eyebrow light-eyebrow"><span></span> EXPLORE THE LAND</p><h1>Find your place<br><em>in the mountains.</em></h1><p>From peaceful valleys to high mountain passes, begin exploring the remarkable places of Gilgit-Baltistan.</p></div></section>
+<section class="section-space"><div class="container">
+    <div class="section-heading"><div><p class="eyebrow">A FEW PLACES TO BEGIN</p><h2>Landscapes that stay <em>with you.</em></h2></div><div class="search-box"><span>⌕</span><input id="placeSearch" type="search" placeholder="Search destinations..." aria-label="Search destinations"></div></div>
+    <div class="all-places-grid" id="placesGrid">
+    {% for place in destinations %}
+        <article class="place-tile" data-search="{{ (place.name ~ ' ' ~ place.region ~ ' ' ~ place.tag)|lower }}">
+            <div class="place-photo" style="background-image:url('{{ place.image }}')"><span>{{ place.tag }}</span></div>
+            <div class="place-copy"><p class="eyebrow">{{ place.region }}</p><h3>{{ place.name }}</h3><p>{{ place.description }}</p></div>
+        </article>
+    {% endfor %}
+    </div>
+    <p class="no-results" id="noResults" hidden>No destinations match your search. Try another name.</p>
+</div></section>
+{% endblock %}

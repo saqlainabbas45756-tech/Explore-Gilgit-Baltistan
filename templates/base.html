@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the culture, history, food and landscapes of Gilgit-Baltistan, Pakistan.">
+    <title>{% block title %}Explore Gilgit-Baltistan{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">GB</span><span>Explore<span class="brand-light">GB</span></span></a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('information_page', page='culture') }}">Culture</a>
+            <a href="{{ url_for('information_page', page='history') }}">History</a>
+            <a href="{{ url_for('information_page', page='foods') }}">Food</a>
+            <a href="{{ url_for('places') }}">Places</a>
+            <a href="{{ url_for('information_page', page='festivals') }}">Festivals</a>
+        </div>
+        <a class="nav-cta" href="{{ url_for('contact') }}">Get in touch <span>↗</span></a>
+    </nav>
+</header>
+
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container footer-main">
+        <div>
+            <a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-mark">GB</span><span>Explore<span class="brand-light">GB</span></span></a>
+            <p class="footer-note">A little window into the landscapes, stories and living traditions of Gilgit-Baltistan.</p>
+        </div>
+        <div class="footer-nav">
+            <strong>Explore</strong>
+            <a href="{{ url_for('places') }}">Destinations</a>
+            <a href="{{ url_for('information_page', page='culture') }}">Culture</a>
+            <a href="{{ url_for('information_page', page='foods') }}">Traditional food</a>
+        </div>
+        <div class="footer-nav">
+            <strong>Discover</strong>
+            <a href="{{ url_for('information_page', page='history') }}">History</a>
+            <a href="{{ url_for('information_page', page='festivals') }}">Festivals</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 ExploreGB. Made to celebrate Gilgit-Baltistan.</span><span>Travel thoughtfully · Respect local communities</span></div>
+</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Explore Gilgit-Baltistan | Mountains, Culture & Heritage{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+        <p class="eyebrow light-eyebrow"><span></span> THE NORTHERN FRONTIER OF PAKISTAN</p>
+        <h1>Where the mountains<br><em>tell their stories.</em></h1>
+        <p class="hero-copy">Discover the landscapes, people, traditions and flavours of Gilgit-Baltistan.</p>
+        <div class="hero-actions">
+            <a class="button button-light" href="{{ url_for('places') }}">Explore destinations <span>↗</span></a>
+            <a class="text-link light-link" href="{{ url_for('information_page', page='culture') }}">Discover our culture <span>→</span></a>
+        </div>
+        <div class="hero-caption"><span class="caption-line"></span> GILGIT-BALTISTAN · PAKISTAN</div>
+    </div>
+    <div class="hero-index">01 <span>/</span> 04</div>
+</section>
+
+<section class="intro-section section-space">
+    <div class="container intro-grid">
+        <div><p class="eyebrow">A REGION LIKE NO OTHER</p><h2>More than a destination.<br><em>A world of its own.</em></h2></div>
+        <div class="intro-text"><p>From ancient forts and lively bazaars to quiet villages beneath towering peaks, Gilgit-Baltistan holds a remarkable variety of experiences. Every valley has a story worth discovering.</p><a class="text-link" href="{{ url_for('information_page', page='history') }}">Get to know the region <span>→</span></a></div>
+    </div>
+</section>
+
+<section class="destinations-section section-space">
+    <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT VIEW</p><h2>Places to <em>remember.</em></h2></div><a class="text-link" href="{{ url_for('places') }}">View all places <span>→</span></a></div>
+        <div class="destination-grid">
+            {% for place in destinations[:3] %}
+            <a class="destination-card" href="{{ url_for('places') }}">
+                <div class="card-image" style="background-image:url('{{ place.image }}')"><span class="card-tag">{{ place.tag }}</span><span class="card-arrow">↗</span></div>
+                <div class="card-info"><div><h3>{{ place.name }}</h3><p>{{ place.region }}</p></div><span class="card-number">0{{ loop.index }}</span></div>
+                <p class="card-description">{{ place.description }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="quote-band">
+    <div class="container quote-content"><span class="quote-mark">“</span><blockquote>In every valley, a different story.<br>In every journey, a new perspective.</blockquote><p>THE SPIRIT OF GILGIT-BALTISTAN</p></div>
+</section>
+
+<section class="discover-section section-space">
+    <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">BEYOND THE LANDSCAPE</p><h2>Discover what makes us <em>unique.</em></h2></div></div>
+        <div class="feature-grid">
+            <a class="feature-card" href="{{ url_for('information_page', page='culture') }}"><span class="feature-icon">✳</span><h3>Culture & traditions</h3><p>Meet the communities, languages and customs that make each valley special.</p><span class="feature-more">Explore culture ↗</span></a>
+            <a class="feature-card" href="{{ url_for('information_page', page='history') }}"><span class="feature-icon">⌂</span><h3>History & heritage</h3><p>Explore old forts, historic routes and stories carried through generations.</p><span class="feature-more">Explore history ↗</span></a>
+            <a class="feature-card" href="{{ url_for('information_page', page='foods') }}"><span class="feature-icon">◒</span><h3>Food & flavours</h3><p>Discover regional dishes and the local produce of mountain communities.</p><span class="feature-more">Taste the region ↗</span></a>
+        </div>
+    </div>
+</section>
+{% endblock %}
